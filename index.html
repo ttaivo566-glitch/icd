@@ -107,6 +107,9 @@ const GC={1:'#16a34a',2:'#0891b2',3:'#ca8a04',4:'#ea580c',5:'#dc2626'},GN={1:'R�
 const nm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let DB={updated:0,rows:S};
+const gb=g=>{const d=(String(g).match(/\d/)||[])[0];return d?`<span class="g" style="background:${GC[d]}">Loại ${esc(g)}</span>`:'<span class="g" style="background:#9ca3af">Chưa phân loại</span>'};
+function hay(r){return nm(r.id+' '+r.t+' '+r.icd.map(c=>c+' '+iname(c)).join(' '))}
+function match(h,q){return q.every(t=>h.includes(t))}
 
 // ===== ICD: tự nhận dạng cấu trúc file js (code/ma/icd + name/ten/title) =====
 let ICD=[],IM={};
