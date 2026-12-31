@@ -77,6 +77,26 @@ input:hover{border-color:var(--bi)}input:focus,select:focus{background:var(--car
 table.t16 td{border-color:var(--bd)}table.t16 tr:nth-child(odd) td{background:var(--alt)}
 table.t16 th{color:var(--ont)}table.t16 td.ci{color:var(--pr)}
 @media(max-width:520px){#el .er{grid-template-columns:1fr 1fr}.er .nd{grid-column:1/-1;order:3}}
+/* ===== Màu sắc ===== */
+:root{--bg:#e4e9fb;--card:#fff;--alt:#f1f3fe;--inp:#f6f7ff;--tx:#1b1f3b;--mu:#535a80;--bd:#c3c9ea;--bi:#8c95cc;--pr:#4f46e5;--tag:#ecebff;--gr:linear-gradient(120deg,#4f46e5,#9333ea 55%,#db2777)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1024;--card:#1a1c36;--alt:#232648;--inp:#14162c;--tx:#eceefe;--mu:#a7add6;--bd:#363a66;--bi:#5a609a;--pr:#a5b4fc;--ont:#14162c;--tag:#2e2c66}}
+body{background:linear-gradient(160deg,var(--bg),var(--card) 140%) fixed var(--bg)}
+input:focus,select:focus{outline-color:#6366f155}
+nav{gap:8px}nav button{border:0;border-radius:12px;box-shadow:0 2px 8px #312e8122}
+nav button.on,.b.p,#sm button.on,.t16c button.on,table.t16 th{background:var(--gr);color:#fff;border-color:transparent}
+nav button[data-t=s]::before{content:"🔍 "}nav button[data-t=p]::before{content:"📏 "}nav button[data-t=e]::before{content:"✏️ "}
+#add{background:#059669;border-color:#059669;color:#fff;font-weight:600}
+#exp,#imp,#gh{background:var(--tag);color:var(--pr);border-color:var(--pr);font-weight:600}
+.card{border-radius:14px;box-shadow:0 6px 18px #312e8120}
+#el .card{--c:#8c95cc;border-left-color:var(--c)}
+#el .er{background:var(--alt);background:color-mix(in srgb,var(--c) 14%,var(--card));border-bottom:2px solid var(--c);border-radius:0 12px 0 0}
+.er input[data-f=g]{color:var(--c);border:2px solid var(--c);font-size:18px}
+.tag{border-radius:20px;border-color:var(--bi);color:var(--tx)}.tag span b{color:var(--pr)!important}
+table.t16 tr.gh td{background:var(--tag);color:var(--pr)}
+.g{box-shadow:0 2px 5px #0003;border-radius:20px;padding:2px 12px;white-space:nowrap}
+.t16c button{--h:#4f46e5;border:2px solid var(--h);font-weight:600}
+.t16c button:nth-child(6n+2){--h:#0284c7}.t16c button:nth-child(6n+3){--h:#059669}.t16c button:nth-child(6n+4){--h:#d97706}.t16c button:nth-child(6n+5){--h:#dc2626}.t16c button:nth-child(6n){--h:#c026d3}
+.t16c button.on{background:var(--h);border-color:var(--h)}
 </style></head><body><div class="w">
 <nav><button data-t="s" class="on">Tra cứu</button><button data-t="p">Phân loại thể lực</button><button data-t="e">Chỉnh sửa</button></nav>
 
@@ -292,7 +312,7 @@ $('#go').onclick=()=>{const age=+$('#ag').value,H=rd(+$('#ht').value),W=rd(+$('#
 // ===== Chỉnh sửa =====
 function sugICD(v){const[f,r]=pick(ICD,ikey,v);r.sort((a,b)=>rank(a,f)-rank(b,f)||a.name.length-b.name.length);const o=r.slice(0,30);o.f=f;return o}
 function tags(r,f){return r.icd.map((c,j)=>`<span class="tag"><span><b style="cursor:default;color:inherit;padding:0">${hl(c,f)}</b> ${hl(iname(c),f)}</span><b data-x="${j}">×</b></span>`).join('')}
-function erow(r,i,f){const y=v=>f&&f.terms.some(t=>{const k=keys(v);return at(k[0],k[1],t,f.loose)>=0})?' class="hit"':'';const gd=(String(r.g).match(/\d/)||[])[0];return `<div class="card" data-i="${i}" style="border-left-color:${gd?GC[gd]:'#9aa5b1'}"><div class="er"><label>Mục<input${y(r.id)} data-f="id" value="${esc(r.id)}" placeholder="Mục"></label><label class="nd">Nội dung<input${y(r.t)} data-f="t" value="${esc(r.t)}" placeholder="Nội dung"></label><label>Loại<input${y(r.g)} data-f="g" value="${esc(r.g)}" placeholder="Loại"></label></div>
+function erow(r,i,f){const y=v=>f&&f.terms.some(t=>{const k=keys(v);return at(k[0],k[1],t,f.loose)>=0})?' class="hit"':'';const gd=(String(r.g).match(/\d/)||[])[0];return `<div class="card" data-i="${i}" style="--c:${gd?GC[gd]:'#8c95cc'}"><div class="er"><label>Mục<input${y(r.id)} data-f="id" value="${esc(r.id)}" placeholder="Mục"></label><label class="nd">Nội dung<input${y(r.t)} data-f="t" value="${esc(r.t)}" placeholder="Nội dung"></label><label>Loại<input${y(r.g)} data-f="g" value="${esc(r.g)}" placeholder="Loại"></label></div>
  <div class="ic"><div class="tg">${tags(r,f)}</div><div class="sb"><input data-f="icd" placeholder="Thêm mã ICD hoặc tên bệnh, Enter để thêm" autocomplete="off"><div class="dd" hidden></div></div>
  <div style="text-align:right"><span class="mu" style="cursor:pointer" data-d="1">Xoá dòng</span></div></div></div>`}
 function authBar(){const b=$('#fbbar');if(!FBON){b.innerHTML='';return}const u=window.FBX&&FBX.user;
@@ -306,7 +326,7 @@ $('#eq').oninput=renderE;
 const el=$('#el');
 el.addEventListener('input',e=>{const f=e.target.dataset.f,i=e.target.closest('[data-i]')?.dataset.i;if(!f)return;
  if(f==='icd'){const d=e.target.nextElementSibling,s=sugICD(e.target.value);d.innerHTML=s.map(x=>`<div data-c="${esc(x.code)}">${hl(x.code,s.f)} — ${hl(x.name,s.f)}</div>`).join('');d.hidden=!s.length;d.scrollTop=0;return}
- DB.rows[i][f]=e.target.value;save(DB.rows[i]);if(f==='g'){const d=(e.target.value.match(/\d/)||[])[0];e.target.closest('.card').style.borderLeftColor=d?GC[d]:'#9aa5b1'}});
+ DB.rows[i][f]=e.target.value;save(DB.rows[i]);if(f==='g'){const d=(e.target.value.match(/\d/)||[])[0];e.target.closest('.card').style.setProperty('--c',d?GC[d]:'#8c95cc')}});
 function addICD(i,c,card){c=c.trim().toUpperCase();if(!c||DB.rows[i].icd.includes(c))return;DB.rows[i].icd.push(c);save(DB.rows[i]);
  card.querySelector('.tg').innerHTML=tags(DB.rows[i]);const inp=card.querySelector('[data-f=icd]');inp.value='';inp.nextElementSibling.hidden=true}
 el.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.dataset.f!=='icd')return;e.preventDefault();
