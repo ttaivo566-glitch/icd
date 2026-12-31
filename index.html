@@ -51,6 +51,32 @@ table.tr1 tr.m1 td{border-top:2px solid var(--bi)}
 .ao table{width:100%;border-collapse:collapse;margin:6px 0 10px}
 .ao td{border:1px solid var(--bd);padding:6px 8px;vertical-align:top}
 .ao td:first-child{color:#fff;font-weight:600;width:92px;white-space:nowrap}
+/* ===== Giao diện mới ===== */
+:root{--bg:#c9d5d8;--card:#fff;--alt:#eef3f4;--inp:#f3f7f8;--tx:#14262d;--mu:#4a626b;--bd:#aabcc2;--bi:#7f979f;--pr:#0f6674;--ont:#fff;--tag:#dcf0f2}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1417;--card:#18242a;--alt:#213038;--inp:#0f1a1f;--tx:#e6eef0;--mu:#9db2ba;--bd:#34474f;--bi:#4f6670;--pr:#4cc3d1;--ont:#06242a;--tag:#17414a}}
+body{font-size:16px}.w{max-width:960px;padding:0 14px 20px}
+nav{position:sticky;top:0;z-index:12;background:var(--bg);padding:10px 0;margin:0;flex-wrap:nowrap}
+nav button{flex:1;font-weight:600;padding:10px 6px}
+nav button.on,.b.p,#sm button.on,.t16c button.on{background:var(--pr);border-color:var(--pr);color:var(--ont)}
+input,select,textarea{background:var(--inp);border:1.5px solid var(--bd)}
+input:hover{border-color:var(--bi)}input:focus,select:focus{background:var(--card);border-color:var(--pr);outline:3px solid #0f667440}
+#q,#eq{background:var(--card);border:2px solid var(--pr);padding:11px 14px}
+.card{border:1px solid var(--bd);border-left:6px solid var(--bi);box-shadow:0 2px 6px #0b2a3326;margin:10px 0}
+#el .card{padding:0 14px 8px;margin:16px 0}
+#el .card:nth-child(even){background:var(--card)}
+#el .er{grid-template-columns:76px 1fr 76px;gap:10px;margin:0 -14px 10px;padding:8px 14px 12px;background:var(--alt);border-bottom:1px solid var(--bd);border-radius:0 9px 0 0}
+.er label{font-size:12px;font-weight:600;color:var(--mu)}
+.er input{display:block;margin-top:3px;background:var(--card);font-size:15px;font-weight:400}
+.er input[data-f=id],.er input[data-f=g]{text-align:center;font-weight:700}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{background:var(--tag);border:1px solid var(--pr);margin:0;font-size:14px;border-radius:8px}
+.tag b:last-child:hover{color:#dc2626}
+#el input[data-f=icd]{border-style:dashed;border-color:var(--bi)}#el input[data-f=icd]:focus{border-style:solid;border-color:var(--pr)}
+[data-d]{display:inline-block;padding:4px 0}[data-d]:hover{color:#dc2626;text-decoration:underline}
+.dd{border:2px solid var(--pr);margin-top:3px}.dd div{border-bottom:1px solid var(--bd)}.dd div:hover{background:var(--tag)}
+table.t16 td{border-color:var(--bd)}table.t16 tr:nth-child(odd) td{background:var(--alt)}
+table.t16 th{color:var(--ont)}table.t16 td.ci{color:var(--pr)}
+@media(max-width:520px){#el .er{grid-template-columns:1fr 1fr}.er .nd{grid-column:1/-1;order:3}}
 </style></head><body><div class="w">
 <nav><button data-t="s" class="on">Tra cứu</button><button data-t="p">Phân loại thể lực</button><button data-t="e">Chỉnh sửa</button></nav>
 
@@ -266,7 +292,7 @@ $('#go').onclick=()=>{const age=+$('#ag').value,H=rd(+$('#ht').value),W=rd(+$('#
 // ===== Chỉnh sửa =====
 function sugICD(v){const[f,r]=pick(ICD,ikey,v);r.sort((a,b)=>rank(a,f)-rank(b,f)||a.name.length-b.name.length);const o=r.slice(0,30);o.f=f;return o}
 function tags(r,f){return r.icd.map((c,j)=>`<span class="tag"><span><b style="cursor:default;color:inherit;padding:0">${hl(c,f)}</b> ${hl(iname(c),f)}</span><b data-x="${j}">×</b></span>`).join('')}
-function erow(r,i,f){const y=v=>f&&f.terms.some(t=>{const k=keys(v);return at(k[0],k[1],t,f.loose)>=0})?' class="hit"':'';const gd=(String(r.g).match(/\d/)||[])[0];return `<div class="card" data-i="${i}" style="border-left-color:${gd?GC[gd]:'#9aa5b1'}"><div class="er"><input${y(r.id)} data-f="id" value="${esc(r.id)}" placeholder="Mục"><input${y(r.t)} data-f="t" value="${esc(r.t)}" placeholder="Nội dung"><input${y(r.g)} data-f="g" value="${esc(r.g)}" placeholder="Loại"></div>
+function erow(r,i,f){const y=v=>f&&f.terms.some(t=>{const k=keys(v);return at(k[0],k[1],t,f.loose)>=0})?' class="hit"':'';const gd=(String(r.g).match(/\d/)||[])[0];return `<div class="card" data-i="${i}" style="border-left-color:${gd?GC[gd]:'#9aa5b1'}"><div class="er"><label>Mục<input${y(r.id)} data-f="id" value="${esc(r.id)}" placeholder="Mục"></label><label class="nd">Nội dung<input${y(r.t)} data-f="t" value="${esc(r.t)}" placeholder="Nội dung"></label><label>Loại<input${y(r.g)} data-f="g" value="${esc(r.g)}" placeholder="Loại"></label></div>
  <div class="ic"><div class="tg">${tags(r,f)}</div><div class="sb"><input data-f="icd" placeholder="Thêm mã ICD hoặc tên bệnh, Enter để thêm" autocomplete="off"><div class="dd" hidden></div></div>
  <div style="text-align:right"><span class="mu" style="cursor:pointer" data-d="1">Xoá dòng</span></div></div></div>`}
 function authBar(){const b=$('#fbbar');if(!FBON){b.innerHTML='';return}const u=window.FBX&&FBX.user;
