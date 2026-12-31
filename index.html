@@ -97,6 +97,17 @@ table.t16 tr.gh td{background:var(--tag);color:var(--pr)}
 .t16c button{--h:#4f46e5;border:2px solid var(--h);font-weight:600}
 .t16c button:nth-child(6n+2){--h:#0284c7}.t16c button:nth-child(6n+3){--h:#059669}.t16c button:nth-child(6n+4){--h:#d97706}.t16c button:nth-child(6n+5){--h:#dc2626}.t16c button:nth-child(6n){--h:#c026d3}
 .t16c button.on{background:var(--h);border-color:var(--h)}
+/* ===== Tông dịu + chọn nhiều mã ===== */
+:root{--bg:#e8edf2;--alt:#f1f4f8;--inp:#f7f9fb;--tx:#1f2a37;--mu:#566475;--bd:#c6d0db;--bi:#8fa0b3;--pr:#2f6190;--tag:#e3edf6;--gr:#2f6190}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b232c;--alt:#232d38;--inp:#151c24;--tx:#e6ebf1;--mu:#9fadbc;--bd:#364351;--bi:#56687b;--pr:#8ab8e0;--tag:#263b4f;--gr:#3a6f9f}}
+body{background:var(--bg)}input:focus,select:focus{outline-color:#2f619040}
+nav button,.card{box-shadow:0 2px 8px #1f2a3718}
+#add{background:#3d7a62;border-color:#3d7a62}
+.dd label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-bottom:1px solid var(--bd);cursor:pointer}
+.dd label:hover,.dd label:has(:checked){background:var(--tag)}
+.dd input[type=checkbox]{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--pr)}
+.dd .df{position:sticky;bottom:0;display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:var(--card);border-top:2px solid var(--pr);cursor:default}
+.dd .df:hover{background:var(--card)}.df .b{padding:6px 12px}.df .p{margin-left:auto}.df .b:disabled{opacity:.5}
 </style></head><body><div class="w">
 <nav><button data-t="s" class="on">Tra cứu</button><button data-t="p">Phân loại thể lực</button><button data-t="e">Chỉnh sửa</button></nav>
 
@@ -324,16 +335,29 @@ function renderE(){authBar();if(FBON&&!(window.FBX&&FBX.user)){$('#el').innerHTM
  $('#el').innerHTML=(f.terms.length?found:all).map(x=>erow(x.r,x.i,f)).join('')}
 $('#eq').oninput=renderE;
 const el=$('#el');
+// Gợi ý có ô tích: chọn nhiều mã (kể cả qua nhiều từ khóa) rồi thêm một lần
+function drawDD(d,i,list){const sel=d.sel||(d.sel=new Set()),has=DB.rows[i].icd;d.list=list;
+ d.innerHTML=list.map(x=>{const old=has.includes(x.code.toUpperCase());return `<label><input type="checkbox" value="${esc(x.code)}"${old||sel.has(x.code)?' checked':''}${old?' disabled':''}><span>${hl(x.code,list.f)} — ${hl(x.name,list.f)}${old?' <span class="mu">(đã có)</span>':''}</span></label>`}).join('')
+  +'<div class="df"><button type="button" class="b" data-a="all">Chọn tất cả</button><button type="button" class="b" data-a="close">Đóng</button><button type="button" class="b p" data-a="ok"></button></div>';
+ d.hidden=!list.length&&!sel.size;count(d)}
+function count(d){const b=d.querySelector('[data-a=ok]');if(b){b.textContent='Thêm '+d.sel.size+' mã đã chọn';b.disabled=!d.sel.size}}
+function closeDD(d){d.hidden=true;d.sel=new Set()}
+function addSel(d,i,card){[...d.sel].forEach(c=>addICD(i,c,card));closeDD(d)}
+el.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;const d=e.target.closest('.dd');e.target.checked?d.sel.add(e.target.value):d.sel.delete(e.target.value);count(d)});
 el.addEventListener('input',e=>{const f=e.target.dataset.f,i=e.target.closest('[data-i]')?.dataset.i;if(!f)return;
- if(f==='icd'){const d=e.target.nextElementSibling,s=sugICD(e.target.value);d.innerHTML=s.map(x=>`<div data-c="${esc(x.code)}">${hl(x.code,s.f)} — ${hl(x.name,s.f)}</div>`).join('');d.hidden=!s.length;d.scrollTop=0;return}
+ if(f==='icd'){const d=e.target.nextElementSibling;drawDD(d,i,sugICD(e.target.value));d.scrollTop=0;return}
  DB.rows[i][f]=e.target.value;save(DB.rows[i]);if(f==='g'){const d=(e.target.value.match(/\d/)||[])[0];e.target.closest('.card').style.setProperty('--c',d?GC[d]:'#8c95cc')}});
 function addICD(i,c,card){c=c.trim().toUpperCase();if(!c||DB.rows[i].icd.includes(c))return;DB.rows[i].icd.push(c);save(DB.rows[i]);
  card.querySelector('.tg').innerHTML=tags(DB.rows[i]);const inp=card.querySelector('[data-f=icd]');inp.value='';inp.nextElementSibling.hidden=true}
 el.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.dataset.f!=='icd')return;e.preventDefault();
- const card=e.target.closest('[data-i]'),v=e.target.value.trim(),ex=IM[v.toUpperCase()],s=sugICD(v);
+ const card=e.target.closest('[data-i]'),v=e.target.value.trim(),ex=IM[v.toUpperCase()],s=sugICD(v),d=e.target.nextElementSibling;
+ if(d.sel&&d.sel.size){addSel(d,+card.dataset.i,card);return}
  addICD(+card.dataset.i,ex?ex.code:(s[0]?s[0].code:v),card)});
 el.addEventListener('click',e=>{const card=e.target.closest('[data-i]');if(!card)return;const i=+card.dataset.i;
- const pc=e.target.closest('[data-c]');if(pc)addICD(i,pc.dataset.c,card);
+ const a=e.target.dataset.a;if(a){const d=e.target.closest('.dd');
+  if(a==='all'){d.list.forEach(x=>{if(!DB.rows[i].icd.includes(x.code.toUpperCase()))d.sel.add(x.code)});const t=d.scrollTop;drawDD(d,i,d.list);d.scrollTop=t}
+  if(a==='close')closeDD(d);
+  if(a==='ok')addSel(d,i,card)}
  if(e.target.dataset.x!==undefined){DB.rows[i].icd.splice(+e.target.dataset.x,1);save(DB.rows[i]);card.querySelector('.tg').innerHTML=tags(DB.rows[i])}
  if(e.target.dataset.d&&confirm('Xoá dòng này?')){if(FBON){FBX.del(DB.rows[i]).catch(x=>stat('Lỗi: '+(x.code||x.message)))}else{DB.rows.splice(i,1);save();renderE()}}});
 $('#add').onclick=()=>{if(FBON){if(!FBX.user)return;const o=DB.rows.length?Math.min(...DB.rows.map(r=>r.o||0))-1:0;$('#eq').value='';FBX.put({k:FBX.newId(),id:'',t:'',g:'',icd:[],o}).catch(x=>stat('Lỗi: '+(x.code||x.message)));return}
